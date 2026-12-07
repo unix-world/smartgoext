@@ -1,0 +1,13 @@
+Ascon-AEAD is a lightweight cryptographic algorithm designed to provide authenticated encryption with associated data (AEAD),
+specifically optimized for resource-constrained environments like Internet of Things (IoT) devices and small electronics.
+
+How It WorksSponge Construction:
+Operates on a 320-bit internal state using a duplex sponge-based mode of operation.
+Single-Pass Design: Encrypts the message and generates an authentication tag simultaneously in one pass over the data.
+Inputs: Uses a 128-bit secret key (K), a 128-bit public nonce (N), unencrypted associated data (A), and plaintext (P).
+Outputs: Produces ciphertext (C) and a 128-bit authentication tag (T) to verify data integrity and prevent tampering.
+
+Key ConfigurationsAscon-128:
+Uses 64-bit data blocks and 12 rounds for initialization/finalization with 6 rounds for processing.
+Ascon-128A: Uses larger 128-bit data blocks to double the processing throughput, using 8 rounds for intermediate processing.
+

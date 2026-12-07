@@ -1,7 +1,7 @@
 
 // GO Lang :: SmartGo Extra :: Smart.Go.Framework
 // (c) 2021-present, unix-world.org
-// r.20260915.2358 :: STABLE
+// r.20261016.2358 :: STABLE
 // [ MARKUP ]
 
 // REQUIRE: go 1.24 or later

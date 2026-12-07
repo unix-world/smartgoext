@@ -1,7 +1,7 @@
 
 // GO Lang :: SmartGo Extra :: Smart.Go.Framework
 // (c) 2021-present, unix-world.org
-// r.20260915.2358 :: STABLE
+// r.20261016.2358 :: STABLE
 // [ ARCHIVERS / BROTLI ]
 
 // REQUIRE: go 1.24 or later
@@ -25,7 +25,7 @@ func BrotliCompress(data []byte, mode int, quality int, windowSize int, verifyCo
 	//--
 	defer smart.PanicHandler()
 	//--
-	if(data == nil) {
+	if(smart.BytesEmpty(data)) {
 		return nil, smart.NewError("Input Data is Empty")
 	} //end if
 	//--
@@ -53,8 +53,8 @@ func BrotliCompress(data []byte, mode int, quality int, windowSize int, verifyCo
 		return nil, smart.NewError("Compress Close Failed: " + errClose.Error())
 	} //end if
 	//--
-	byts := buf.Bytes()
-	if(byts == nil) {
+	var byts []byte = buf.Bytes()
+	if(smart.BytesEmpty(byts)) {
 		return nil, smart.NewError("Compressed Data is Empty")
 	} //end if
 	//--
@@ -63,7 +63,7 @@ func BrotliCompress(data []byte, mode int, quality int, windowSize int, verifyCo
 		if(unarchErr != nil) {
 			return nil, smart.NewError("Compressed Data Verification Failed: " + unarchErr.Error())
 		} //end if
-		if(unarchData == nil) {
+		if(smart.BytesEmpty(unarchData)) {
 			return nil, smart.NewError("Compressed Data Verification Failed, Empty")
 		} //end if
 		if(len(unarchData) != len(data)) {
@@ -86,7 +86,7 @@ func BrotliUncompress(data []byte) ([]byte, error) { // compress brotli compatib
 	//--
 	defer smart.PanicHandler()
 	//--
-	if(data == nil) {
+	if(smart.BytesEmpty(data)) {
 		return nil, smart.NewError("Input Data is Empty")
 	} //end if
 	//--
@@ -99,7 +99,7 @@ func BrotliUncompress(data []byte) ([]byte, error) { // compress brotli compatib
 		return nil, smart.NewError("Uncompress Read Failed: " + errRd.Error())
 	} //end if
 	//--
-	if(byts == nil) {
+	if(smart.BytesEmpty(byts)) {
 		return nil, smart.NewError("Uncompress Data is Empty")
 	} //end if
 	//--

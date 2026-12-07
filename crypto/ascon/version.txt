@@ -1,5 +1,5 @@
-github.com/cloudflare/circl v1.5.0 # upd.20241101
+github.com/cloudflare/circl v1.6.5 # upd.20260916
 
-go 1.22
+go 1.25
 
 
